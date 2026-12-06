@@ -1,4 +1,5 @@
 // Each block names its review section. Each row holds a prompt, the correct choice, three distractors and the explanation.
+// Before adding a question, teach the concept and the reasoning needed to answer it in that section.
 const questionBlocks = {
 organs: `
 Which are the three primary plant organs listed in the class notes?|Roots, stems and leaves|Xylem, phloem and epidermis|Roots, flowers and fruit|Dermal, vascular and ground tissue|Each item is a whole plant organ made of several tissues. Roots absorb, stems support and transport, and leaves capture light and exchange gases.

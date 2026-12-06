@@ -125,6 +125,7 @@ const modelAnswers = {
   fungi: "The cap and stipe are part of the fruiting body. Cells lining the gills under the cap produce spores. The mycelium releases enzymes and absorbs digested nutrients. Budding, fragmentation and asexual spores are the three asexual methods."
 };
 
+// Teach each tested feature and its function in the linked lesson or its numbered figure key.
 const illustratedQuestions = [
   ["particles", "virus", 1, "What forms the repeating units of the marked outer coat?", "Protein", "RNA", "Cellulose", "Chitin", "The pointer ends on one of the repeating units of the outer shell. Those units are proteins that together form the capsid. The genetic material is inside that shell."],
   ["particles", "virus", 2, "This model shows a strand of RNA inside the coat. What can occupy that role in a different virus?", "DNA", "A ribosome", "A nucleus", "An antibody", "The marker points to the strand enclosed by the protein coat. This illustration represents RNA, but a different virus can carry DNA as its genetic material."],

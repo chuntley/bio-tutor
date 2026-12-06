@@ -3,11 +3,13 @@ const topics = [
   ["plants", "Plant tissues & reproduction", "Weeks 10–11", [
     ["organs", "Organs, tissues & growth", [
       ["Three organs", "Roots anchor the plant and absorb water and minerals. Stems support leaves and transport materials. Leaves capture light, make sugars and exchange gases."],
-      ["Three tissue systems", "Dermal tissue covers and protects. Vascular tissue transports. Ground tissue does much of the photosynthesis, storage and support. A single organ can contain all three systems."],
-      ["Cuticle", "Epidermal cells produce a waxy covering containing cutin. This covering slows evaporation from the surface."],
-      ["Meristems", "Undifferentiated cells divide by mitosis and supply new cells. Growth at root and shoot tips adds length (primary growth). Lateral meristems add thickness (secondary growth)."]
+      ["Three tissue systems", "A potato tuber contains all three systems. Dermal tissue covers its surface. Ground tissue in its interior stores starch. Vascular tissue contains the xylem and phloem that carry materials between organs. Ground tissue can also provide support or, in a leaf, carry out photosynthesis."],
+      ["Cuticle", "The epidermis is part of the dermal tissue system. Its cells make a cuticle containing cutin and waxes. If this covering is damaged, water escapes more easily through the exposed surface, even when the stomata close."],
+      ["Meristems", "Undifferentiated cells in a meristem divide by mitosis. Root and shoot tips supply new cells for growth in length (primary growth). Removing a shoot tip removes that shoot’s source of new tip growth. Lateral meristems add thickness (secondary growth)."],
+      ["Roots supply leaves", "Root hairs absorb water from the soil. Xylem carries it up the stem into a leaf, where photosynthetic cells use some of the water to make sugars."]
     ]],
     ["veins", "Xylem & phloem", [
+      ["Vascular bundle", "A leaf vein is a bundle of two transport tissues, xylem and phloem. To identify which tissue a tracer entered, follow what the tracer travels with."],
       ["Xylem · water and minerals", "Follow the dissolved minerals from soil to root, up the stem and into leaf veins. Water moves along this route as leaves lose water vapor."],
       ["Phloem · sugars", "Follow sugar from a source, such as a mature leaf, to a sink that uses or stores it. A fruit above the leaf and a root below it can both be sinks. Different phloem tubes can carry sugar in different directions."]
     ]],
@@ -17,9 +19,9 @@ const topics = [
       ["Pistil · female", "At the top, the stigma receives pollen. A pollen tube grows down through the style toward the ovary. Inside the ovary are ovules, each containing an egg. After fertilization an ovule becomes a seed, and the ovary typically develops into a fruit."]
     ]],
     ["seeds", "Pollination, reproduction & germination", [
-      ["Pollination and fertilization", "Pollination transfers pollen from an anther to a stigma. Fertilization occurs later, when a sperm cell and egg fuse in an ovule."],
-      ["Self and cross", "Self-pollination transfers pollen within one plant, even between two of its flowers. Cross-pollination transfers pollen between individuals of the same species. If fertilization follows cross-pollination, the offspring inherit genes from two different plants. This generally increases genetic diversity."],
-      ["Vegetative reproduction", "A strawberry runner can form a new plant from a stem. Other plants can reproduce from roots or leaves. This asexual process preserves the parent’s combination of traits, apart from mutations."],
+      ["Pollination and fertilization", "Pollination transfers pollen from an anther to a stigma. Fertilization occurs later in an ovule when two gametes, a sperm cell and an egg, fuse."],
+      ["Self and cross", "Self-pollination transfers pollen within one plant, even between two of its flowers. Cross-pollination transfers pollen between individuals of the same species. If fertilization follows cross-pollination, the offspring can inherit different versions of a gene (alleles) from the two plants. New allele combinations generally increase genetic diversity among the offspring."],
+      ["Vegetative reproduction", "A strawberry runner can form a new plant from a stem. Other plants can reproduce from roots or leaves. This asexual process needs no pollen or fertilization and preserves the parent’s combination of traits, apart from mutations."],
       ["Germination", "As a seed takes up water, it swells and its metabolic activity increases. A suitable temperature allows growth, and oxygen supports cellular respiration. The embryo uses stored food before its first leaves can supply sugars."]
     ]]
   ]],
@@ -35,7 +37,7 @@ const topics = [
     ]],
     ["stomata", "Stomata, guard cells & water loss", [
       ["Water’s route", "Xylem supplies liquid water to the leaf. Water evaporates from moist cell walls into air spaces, then diffuses out as vapor, mainly through stomata. This loss of water vapor is transpiration."],
-      ["Open pore", "When the guard cells gain water and become turgid, the pore opens. During net photosynthesis carbon dioxide enters while oxygen and water vapor can leave."],
+      ["Open pore", "Turgor is the pressure of a cell’s contents against its wall. As two guard cells take up water, pressure rises and the cells curve apart, opening the stoma between them. During net photosynthesis carbon dioxide enters while oxygen and water vapor can leave."],
       ["Closed pore", "When guard cells lose water and turgor, the pore closes. On a hot, dry day this conserves water and helps prevent wilting. The trade-off is reduced carbon dioxide uptake."]
     ]]
   ]],
@@ -51,7 +53,7 @@ const topics = [
     ]],
     ["tropisms", "Light & gravity responses", [
       ["Phototropism · light", "A shoot growing toward a window shows positive phototropism. A tropism is directional growth in response to a stimulus."],
-      ["Gravitropism · gravity", "After a pot tips over, new root growth curves downward, toward gravity (positive gravitropism). Shoots usually grow upward, away from gravity (negative gravitropism). Geotropism is another name for gravitropism."]
+      ["Gravitropism · gravity", "After a pot tips over, new root growth curves downward, toward gravity (positive gravitropism). A shoot can curve upward even in darkness. Growth away from gravity is negative gravitropism. Geotropism is another name for gravitropism."]
     ]]
   ]],
   ["bacteria", "Bacteria", "Week 14", [
@@ -66,7 +68,7 @@ const topics = [
     ["nutrition", "Growth, oxygen & nutrition", [
       ["Four growth factors", "Recall the four categories from class: moisture, suitable temperature, suitable pH and nutrients. The conditions that suit one species can differ from those of another."],
       ["Oxygen", "An obligate aerobe requires oxygen. An obligate anaerobe grows only in its absence. A facultative anaerobe can grow with or without oxygen."],
-      ["Carbon and energy", "Heterotrophs obtain organic food from other sources. Autotrophs use inorganic carbon to build organic molecules. Photosynthetic bacteria use light energy. Chemosynthetic bacteria use energy from reactions involving inorganic substances."]
+      ["Carbon and energy", "A heterotroph gets organic carbon from food made by other organisms. An autotroph can build sugars using carbon dioxide as its carbon source. For a photosynthetic autotroph, sunlight supplies the energy to do this. Chemosynthetic bacteria can obtain energy from reactions involving inorganic substances."]
     ]],
     ["resistance", "Antibiotics & resistance", [
       ["What an antibiotic targets", "Antibiotics kill susceptible bacteria or slow their growth by interfering with bacterial processes. Viruses lack those targets."],
@@ -76,7 +78,8 @@ const topics = [
   ["viruses", "Viruses & immunity", "Week 14", [
     ["particles", "Virus structure & host dependence", [
       ["Core and coat", "A simple virus has genetic material, either DNA or RNA, inside a protein coat called a capsid."],
-      ["Nonliving and dead", "Dead describes something once alive. The course classifies viruses as nonliving because they lack cells and independent metabolism and rely on a host cell’s machinery and materials to produce new viral particles."]
+      ["Nonliving and dead", "Dead describes something once alive. The course classifies viruses as nonliving because they lack cells and independent metabolism and rely on a host cell’s machinery and materials to produce new viral particles."],
+      ["Why antibiotics target bacteria", "An antibiotic can interfere with a bacterial cell’s own processes, such as building its cell wall. A virus lacks those bacterial targets."]
     ]],
     ["cycle", "Lytic cycle", [
       ["Read the diagram", "The virus attaches, its genetic material enters the host, and the host makes viral components. These assemble into new particles. During lytic release, the host cell breaks open and dies."],
@@ -88,17 +91,18 @@ const topics = [
     ]],
     ["vaccines", "Vaccines & types of immunity", [
       ["Natural and artificial immunity", "Recovery from infection can leave immune memory. A baby can also acquire natural protection from maternal antibodies, which provide temporary protection. Vaccination is artificial immunity acquired through medical intervention."],
-      ["What the vaccine supplies", "An inactivated vaccine contains virus that cannot replicate. An attenuated vaccine uses a weakened form. An mRNA vaccine supplies temporary instructions for cells to make an antigen."],
+      ["What the vaccine supplies", "An inactivated whole-virus vaccine contains virus that cannot replicate, but the immune system can still recognize its antigens. An attenuated vaccine uses a weakened form capable of limited replication. An mRNA vaccine supplies temporary instructions for cells to make an antigen."],
       ["What the body builds", "Exposure to the antigen stimulates a specific immune response and memory cells. On a later encounter with the same antigen, the body can respond faster."]
     ]]
   ]],
   ["protists", "Protists", "Week 13", [
     ["groups", "Groups & food strategies", [
-      ["Plant-like", "Algae such as Volvox are eukaryotes with chloroplasts. They use light energy to make sugars. Euglena can photosynthesize and can also obtain organic food under some conditions."],
-      ["Animal-like", "Amoeba and Paramecium are heterotrophs. They take in food from their surroundings. Like other protists, their cells have a membrane-bound nucleus."],
+      ["Plant-like", "Volvox is a green alga and a photosynthetic autotroph. Its chloroplasts use light energy to make sugars from carbon dioxide. Euglena can photosynthesize in light and can also obtain organic food from its surroundings."],
+      ["Animal-like", "Amoeba and Paramecium are heterotrophs. An amoeba surrounds and engulfs a food particle, while a paramecium sweeps particles toward its oral groove with cilia. Like other protists, both have a membrane-bound nucleus."],
       ["Fungus-like", "Slime molds and water molds use organic material for food and can form spores. In class they belong with the fungus-like protists."]
     ]],
     ["movement", "Protozoan movement", [
+      ["How to use the class chart", "Classify the organism by its means of locomotion. Look for a temporary lobe of the cell, a fringe of short cilia or a long whip-like flagellum. The class chart places parasites such as Plasmodium in a fourth group."],
       ["Sarcodina · Amoeba", "Broad temporary extensions called pseudopodia move the cell and surround food."],
       ["Ciliophora · Paramecium", "Many short cilia beat together to move the cell and sweep food toward the oral groove."],
       ["Zoomastigina · Trypanosoma", "One or more long flagella propel these flagellates."],
@@ -113,7 +117,7 @@ const topics = [
     ["digestion", "Chitin & external digestion", [
       ["Kingdom traits", "Fungi are eukaryotes with chitin in their cell walls. They lack chlorophyll and are absorptive heterotrophs. Plants generally have cellulose walls and can photosynthesize."],
       ["How food enters", "A fungus releases digestive enzymes onto its food. The enzymes break large molecules into smaller ones outside the body. The fungus then absorbs the dissolved nutrients through its surface, often through hyphae."],
-      ["Where food comes from", "Saprophytic fungi (saprobes) obtain nutrients from dead or decaying matter and recycle nutrients. Parasitic fungi obtain nutrients from a living host."]
+      ["Where food comes from", "A saprophytic fungus (saprobe) digesting a fallen leaf gets its carbon by absorbing small organic molecules from the decaying leaf. This recycles nutrients. A parasitic fungus obtains its nutrients from a living host."]
     ]],
     ["hyphae", "Hyphae & mycelium", [
       ["Thread and network", "One filament is a hypha. Many intertwined hyphae form a mycelium, the main body of most fungi."],
@@ -124,7 +128,9 @@ const topics = [
       ["Below the surface", "The mushroom is the reproductive fruiting body. The mycelium grows through soil, wood or another substrate, where its hyphae absorb nutrients."]
     ]],
     ["spores", "Sexual & asexual reproduction", [
-      ["Three asexual forms", "A yeast cell can form a bud. A fragment of hypha can grow into a new mycelium. A fungus can also produce asexual spores, as in a bread mold’s sporangium."],
+      ["Budding", "A small outgrowth forms on a parent yeast cell. The bud grows and can separate as a new cell."],
+      ["Fragmentation", "A piece of existing mycelium breaks away. Its hyphae can keep growing and form a separate mycelium."],
+      ["Asexual spore formation", "A bread mold forms reproductive cells called spores inside a sac, the sporangium. A spore can grow into another fungus. Like budding and fragmentation, this requires only one parent."],
       ["Sexual reproduction", "Compatible mating types can join. Their nuclei eventually fuse, and meiosis produces genetically varied spores. A spore is a reproductive cell that can grow into a new fungus under suitable conditions."]
     ]]
   ]]
