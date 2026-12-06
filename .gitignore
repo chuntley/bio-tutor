@@ -1,0 +1,15 @@
+# Track only the files used by the static study website.
+/*
+!/.gitignore
+!/dist/
+/dist/*
+!/dist/.nojekyll
+!/dist/index.html
+!/dist/style.css
+!/dist/app.js
+!/dist/atlas.js
+!/dist/content.js
+!/dist/questions.js
+!/dist/figures/
+/dist/figures/*
+!/dist/figures/*.webp
