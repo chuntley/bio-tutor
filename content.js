@@ -23,6 +23,12 @@ const topics = [
       ["Self and cross", "Self-pollination transfers pollen within one plant, even between two of its flowers. In cross-pollination, pollen from an anther on one plant reaches a stigma on a different plant of the same species. If fertilization follows cross-pollination, the offspring can inherit different versions of a gene (alleles) from the two plants. New allele combinations generally increase genetic diversity among the offspring."],
       ["Vegetative reproduction", "A strawberry runner can form a new plant from a stem. Other plants can reproduce from roots or leaves. This asexual process needs no pollen or fertilization and preserves the parent’s combination of traits, apart from mutations."],
       ["Germination", "As a seed takes up water, it swells and its metabolic activity increases. A suitable temperature allows growth, and oxygen supports cellular respiration. The embryo uses stored food before its first leaves can supply sugars."]
+    ]],
+    ["plant-lab", "Flower and seed lab", [
+      ["Two different comparisons", "In the flower lab, a perfect flower has both stamens and a pistil. An imperfect flower lacks one of those sets of reproductive organs. Self-pollination can still lead to sexual reproduction because sperm and egg fuse. A runner makes a new plant without gamete fusion."],
+      ["Seed leaves and the first root", "Cotyledons are seed leaves. A monocot embryo has one cotyledon and a dicot embryo has two. In the bean dissection, the radicle is the embryonic root. Food reserves support it before the seedling’s leaves are making sugars."],
+      ["Label the seedling", "Use the cotyledons as a landmark on the bean diagram in the Week 11 lecture, slide 27. The epicotyl lies above their attachment and the hypocotyl below. The radicle develops into the primary root, and the plumule is the young shoot. In a mature bean the cotyledons hold much of the food reserve. In a corn kernel much remains in the endosperm."],
+      ["Comparing plant groups", "The Week 10 homework compares mosses, ferns, gymnosperms and angiosperms. Mosses lack true vascular tissues. Ferns have vascular tissues and produce spores. Gymnosperms bear exposed seeds, often on cone scales. In flowering plants, seeds develop within a fruit."]
     ]]
   ]],
   ["leaves", "Leaves & transpiration", "Week 10", [
@@ -39,6 +45,10 @@ const topics = [
       ["Water’s route", "Xylem supplies liquid water to the leaf. Water evaporates from moist cell walls into air spaces, then diffuses out as vapor, mainly through stomata. This loss of water vapor is transpiration."],
       ["Open pore", "Turgor is the pressure of a cell’s contents against its wall. As two guard cells take up water, pressure rises and the cells curve apart, opening the stoma between them. During net photosynthesis carbon dioxide enters while oxygen and water vapor can leave."],
       ["Closed pore", "When guard cells lose water and turgor, the pore closes. On a hot, dry day this conserves water and helps prevent wilting. The trade-off is reduced carbon dioxide uptake."]
+    ]],
+    ["leaf-lab", "Reading a collected leaf", [
+      ["One blade or several leaflets?", "Follow a leaf back to its attachment on the stem. A simple leaf has one blade, which may have deep lobes. A compound leaf has separate leaflets attached to a shared leaf stalk. A bud at the base of the whole leaf helps distinguish it from a leaflet."],
+      ["Veins and margins", "The collection project records venation and margin separately. Venation describes how veins run through the blade. Parallel veins are common in monocots, while branching networks are common in dicots. The outer edge, or margin, may be smooth, toothed or lobed."]
     ]]
   ]],
   ["roots", "Roots, stems & tropisms", "Week 10", [
@@ -52,8 +62,13 @@ const topics = [
       ["Storage", "Some stems store food or water. A potato tuber stores starch. Compare it with a carrot, which stores food in a root."]
     ]],
     ["tropisms", "Light & gravity responses", [
-      ["Phototropism · light", "A shoot growing toward a window shows positive phototropism. A tropism is directional growth in response to a stimulus."],
+      ["Phototropism · light", "Plant hormones are chemical signals that help coordinate growth. If cells on one side of a shoot elongate more than those on the other side, the shoot bends. A shoot growing toward a window shows positive phototropism. A tropism is directional growth in response to a stimulus."],
       ["Gravitropism · gravity", "After a pot tips over, new root growth curves downward, toward gravity (positive gravitropism). A shoot can curve upward even in darkness. Growth away from gravity is negative gravitropism. Geotropism is another name for gravitropism."]
+    ]],
+    ["root-lab", "Reading a root tip", [
+      ["Tip and absorbing surface", "The root cap protects the growing tip as it pushes through soil. Just behind the cap, the apical meristem produces new cells. Older cells farther back can form root hairs that increase the surface area available for absorption."],
+      ["Primary and secondary roots", "The radicle becomes the original primary root. Smaller roots that branch from it are lateral or secondary roots. A branching root system can still be a taproot system if the primary root remains dominant."],
+      ["Compare the growing regions", "New length comes from cell division near the tip followed by cell elongation. In a woody stem, lateral meristems add tissue around the stem and increase its diameter. A root growing downward in darkness is responding to gravity."]
     ]]
   ]],
   ["bacteria", "Bacteria", "Week 14", [
@@ -73,6 +88,10 @@ const topics = [
     ["resistance", "Antibiotics & resistance", [
       ["What an antibiotic targets", "Antibiotics kill susceptible bacteria or slow their growth by interfering with bacterial processes. Viruses lack those targets."],
       ["Why a population changes", "A bacterium may carry a resistance trait through mutation or acquired DNA. If susceptible cells die while resistant cells survive and reproduce, a larger share of the population can inherit resistance."]
+    ]],
+    ["microbe-lab", "Bacterial cells in context", [
+      ["Two prokaryotic domains", "Bacteria and Archaea are separate domains. Both have cells without a membrane-bound nucleus. Many bacteria have walls containing peptidoglycan. Archaea lack peptidoglycan. Cell shape alone cannot identify a species or show whether it causes disease."],
+      ["What pathogenic means", "Pathogenic means capable of causing disease. Many bacteria have other ecological roles, including decomposing organic matter. Distinguish a cell’s shape, its mode of nutrition and its effect on another organism."]
     ]]
   ]],
   ["viruses", "Viruses & immunity", "Week 14", [
@@ -93,6 +112,11 @@ const topics = [
       ["Natural and artificial immunity", "Recovery from infection can leave immune memory. A baby can also acquire natural protection from maternal antibodies, which provide temporary protection. Vaccination is artificial immunity acquired through medical intervention."],
       ["What the vaccine supplies", "An inactivated whole-virus vaccine contains virus that cannot replicate, but the immune system can still recognize its antigens. An attenuated vaccine uses a weakened form capable of limited replication. An mRNA vaccine supplies temporary instructions for cells to make an antigen."],
       ["What the body builds", "Exposure to the antigen stimulates a specific immune response and memory cells. On a later encounter with the same antigen, the body can respond faster."]
+    ]],
+    ["immune-comparison", "Comparing immune responses", [
+      ["Innate and adaptive", "Chapter 17 distinguishes the broad defenses present before an infection from responses specific to an antigen. Intact skin is an innate barrier. Antigen-specific B and T cells are part of adaptive immunity."],
+      ["Making or receiving antibodies", "In active immunity, the person's own immune system responds and can form memory. In passive immunity, antibodies come from another source and provide temporary protection. Maternal antibodies are naturally acquired passive immunity. Vaccination gives artificially acquired active immunity."],
+      ["When responses go awry", "An allergy is an immune response to an ordinarily harmless substance. In autoimmunity, the immune system targets the body's own tissues. In immunodeficiency, part of the immune defense system is missing or works poorly."]
     ]]
   ]],
   ["protists", "Protists", "Week 13", [
@@ -111,6 +135,10 @@ const topics = [
     ["malaria", "Malaria life cycle", [
       ["Mosquito to human", "During a bite, Plasmodium parasites from the infected mosquito’s salivary glands enter the blood. Their first site of multiplication in the human is the liver."],
       ["Human to mosquito", "Parasites next infect red blood cells. This stage causes symptoms as infected cells are damaged. Another mosquito takes up sexual forms during a blood meal. Development in that mosquito eventually returns parasites to its salivary glands."]
+    ]],
+    ["protist-lab", "Reading the protist lab slides", [
+      ["Volvox and Euglena", "Volvox forms hollow colonies of green cells. Euglena is a single-celled flagellate with chloroplasts. Both can photosynthesize. Seeing a flagellum alone tells you how a cell can move, without settling how it gets its carbon."],
+      ["Diatoms and ciliates", "Diatoms are photosynthetic algae with distinctive silica shells. Paramecium has many cilia around the cell. The cilia also sweep food particles toward its oral groove. A microscope drawing can use the outline and feeding structures together as evidence."]
     ]]
   ]],
   ["fungi", "Fungi", "Week 12", [
@@ -132,6 +160,10 @@ const topics = [
       ["Fragmentation", "A piece of existing mycelium breaks away. Its hyphae can keep growing and form a separate mycelium."],
       ["Asexual spore formation", "A bread mold forms reproductive cells called spores inside a sac, the sporangium. A spore can grow into another fungus. Like budding and fragmentation, this requires only one parent."],
       ["Sexual reproduction", "Compatible mating types can join. Their nuclei eventually fuse, and meiosis produces genetically varied spores. A spore is a reproductive cell that can grow into a new fungus under suitable conditions."]
+    ]],
+    ["fungi-lab", "Fungi in the lab and in partnerships", [
+      ["Where do the spores form?", "The lab compares Rhizopus and Penicillium. Rhizopus forms asexual spores inside a sporangium. Penicillium forms exposed asexual spores called conidia on specialized stalks. In a gilled mushroom, basidia on the gills bear sexual spores."],
+      ["Partnerships", "In a mycorrhiza, a fungus and plant roots exchange resources. Fungal hyphae help the plant acquire water and minerals, and the plant supplies sugars. A lichen includes a fungus and a photosynthetic partner, usually an alga or cyanobacterium."]
     ]]
   ]]
 ];

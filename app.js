@@ -79,6 +79,8 @@ function lessonNotes(lesson) {
     `<div><dt>${term}</dt><dd>${meaning}</dd></div>`).join("")}</dl>`;
 }
 
+const quizLength = 20;
+let quiz = null;
 let lastReview = "#review/plants";
 let filter = "all";
 let deck = [];
@@ -97,9 +99,20 @@ function shuffle(items) {
   return result;
 }
 
+function poolFor(topicId) {
+  return topicId === "all" ? questionBank : questionBank.filter(question => question.topic === topicId);
+}
+
+function poolSelect(id, value) {
+  return `<label for="${id}">Question pool</label>
+    <select id="${id}"><option value="all">All exam topics</option>
+      ${topics.map(([key, title]) => `<option value="${key}" ${value === key ? "selected" : ""}>${title}</option>`).join("")}
+    </select>`;
+}
+
 function nextQuestion() {
   if (!deck.length) {
-    deck = shuffle(questionBank.filter(question => filter === "all" || question.topic === filter));
+    deck = shuffle(poolFor(filter));
     if (deck.length > 1 && deck.at(-1) === current) {
       [deck[0], deck[deck.length - 1]] = [deck.at(-1), deck[0]];
     }
@@ -111,6 +124,7 @@ function nextQuestion() {
 
 function renderReview(topic) {
   const [id, title, week, sections] = topic;
+  const quizAnswer = practiceMode.getAttribute("href") === "#quiz" && quiz && quiz.index < quiz.questions.length && quiz.selected !== null;
   const [guidingQuestion, practiceNumbers] = topicGuides[id];
   sidebar.innerHTML = `
     <div class="side-heading">Exam topics</div>
@@ -133,7 +147,7 @@ function renderReview(topic) {
           ${sequences[key] ? sequenceFigure(key) : ""}
         </section>`).join("")}
       <aside class="recall"><h2>Try it from memory</h2><p>${recall[id]}</p><details><summary>Check your explanation</summary><p>${modelAnswers[id]}</p></details></aside>
-      <div class="review-actions"><button class="primary" id="topic-practice">Practice this topic</button>${current && selected !== null ? '<a class="text-link" href="#practice">Return to your answer</a>' : ""}</div>
+      <div class="review-actions"><button class="primary" id="topic-practice">Practice this topic</button>${quizAnswer ? '<a class="text-link" href="#quiz">Return to your quiz answer</a>' : current && selected !== null ? '<a class="text-link" href="#practice">Return to your answer</a>' : ""}</div>
     </article>
     <details class="exam"><summary>Exam format and study materials</summary><p>The in-class exam is in Week 15. The exam post allows one handwritten, single-line 3 × 5 index card. The teacher’s 28-question sample uses true/false, multiple choice, short answer, fill-in and ordering. Practise sketching and explaining aloud as well as answering multiple choice.</p><p>This review follows the teacher’s Unit C study guide, practice exam and Weeks 10–14 lecture materials. For this topic, revisit questions ${practiceNumbers} on the teacher’s practice exam. Compare your answers with the key on page 4.</p></details>`;
   document.querySelector("#topic-practice").addEventListener("click", () => {
@@ -151,26 +165,88 @@ function startTopic(id) {
 
 function renderPractice(focus = false) {
   if (!current) nextQuestion();
+  sidebar.innerHTML = `
+    <div class="practice-tools">
+      ${poolSelect("topic-filter", filter)}
+      <p>${poolFor(filter).length} questions in this pool</p>
+      <div class="score"><strong>${correct} / ${answered}</strong><span>Correct this session</span></div>
+      <a class="text-link quiz-switch" href="#quiz">20-question quiz</a>
+    </div>`;
+  document.querySelector("#topic-filter").addEventListener("change", event => {
+    startTopic(event.target.value);
+    renderPractice(true);
+  });
+  renderQuestion({
+    current, choices, selected, mode: "Open-ended practice",
+    progress: `Question ${answered + (selected === null ? 1 : 0)}`,
+    nextLabel: "Next question", focus,
+    onAnswer(choice) {
+      selected = choice;
+      answered++;
+      if (choice === current.options[0]) correct++;
+      renderPractice();
+    },
+    onNext() {
+      nextQuestion();
+      renderPractice(true);
+    }
+  });
+}
+
+function renderQuiz(focus) {
+  const inProgress = quiz && quiz.index < quiz.questions.length;
+  const pool = quiz ? quiz.pool : filter;
+  const poolName = topics.find(([id]) => id === pool)?.[1] || "All exam topics";
+  sidebar.innerHTML = `<div class="practice-tools">
+    ${inProgress ? `<strong>${poolName}</strong><p>${quiz.index + Number(quiz.selected !== null)} of ${quizLength} answered</p>` : poolSelect("quiz-pool", pool)}
+    <a class="text-link quiz-switch" href="#practice">Open-ended practice</a>
+  </div>`;
+  if (!inProgress) {
+    workspace.innerHTML = `<article class="sheet">
+      <h1 id="quiz-title" tabindex="-1">${quiz ? "Quiz complete" : "20-question quiz"}</h1>
+      ${quiz ? `<p class="quiz-score">${quiz.correct} / ${quizLength} correct</p><p>${poolName}</p>` : ""}
+      <p class="study-intro">Choose all exam topics or a single topic. Each run draws 20 random questions from that pool and shows them one at a time.</p>
+      <button class="primary" id="start-quiz">${quiz ? "Start another 20-question quiz" : "Start 20-question quiz"}</button>
+    </article>`;
+    document.querySelector("#start-quiz").addEventListener("click", () => {
+      const pool = document.querySelector("#quiz-pool").value;
+      const questions = shuffle(poolFor(pool)).slice(0, quizLength);
+      quiz = { pool, questions, index: 0, correct: 0, selected: null, choices: shuffle(questions[0].options) };
+      renderQuiz(true);
+    });
+    if (focus) document.querySelector("#quiz-title").focus();
+    return;
+  }
+  const question = quiz.questions[quiz.index];
+  renderQuestion({
+    current: question, choices: quiz.choices, selected: quiz.selected, mode: "Quiz",
+    progress: `Question ${quiz.index + 1} of ${quizLength}`,
+    nextLabel: quiz.index + 1 === quizLength ? "See quiz score" : "Next question", focus,
+    onAnswer(choice) {
+      quiz.selected = choice;
+      if (choice === question.options[0]) quiz.correct++;
+      renderQuiz(false);
+    },
+    onNext() {
+      quiz.index++;
+      quiz.selected = null;
+      if (quiz.index < quiz.questions.length) quiz.choices = shuffle(quiz.questions[quiz.index].options);
+      renderQuiz(true);
+    }
+  });
+}
+
+function renderQuestion({ current, choices, selected, mode, progress, nextLabel, focus, onAnswer, onNext }) {
   const section = reviewSections.get(current.key);
   const topic = topics.find(([id]) => id === current.topic);
   const isCorrect = selected === current.options[0];
   const comparison = !isCorrect && choiceNotes[selected];
-  sidebar.innerHTML = `
-    <div class="practice-tools">
-      <label for="topic-filter">Question pool</label>
-      <select id="topic-filter">
-        <option value="all">All exam topics</option>
-        ${topics.map(([id, title]) => `<option value="${id}" ${filter === id ? "selected" : ""}>${title}</option>`).join("")}
-      </select>
-      <p>${questionBank.filter(question => filter === "all" || question.topic === filter).length} questions in this pool</p>
-      <div class="score"><strong>${correct} / ${answered}</strong><span>Correct this session</span></div>
-    </div>`;
   workspace.innerHTML = `
-    <div class="context"><span>Random practice</span><span>Question ${answered + (selected === null ? 1 : 0)}</span></div>
+    <div class="context"><span>${mode}</span><span>${progress}</span></div>
     <article class="sheet practice-sheet">
       <p class="question-topic">${topic[1]}</p>
       <h1 id="prompt" tabindex="-1">${current.prompt}</h1>
-      ${current.plate ? `<figure class="question-figure">${specimenImage(current.plate, current.point)}<figcaption>Identify the feature at marker ${current.point}.</figcaption></figure>` : ""}
+      ${current.plate ? `<figure class="question-figure">${specimenImage(current.plate, current.point)}<figcaption>${current.point ? `Identify the feature at marker ${current.point}.` : "Use the numbered markers to choose your answer."}</figcaption></figure>` : ""}
       <div class="choices" role="group" aria-labelledby="prompt">
         ${choices.map((choice, index) => {
           const result = selected === null ? "" : choice === current.options[0] ? "right" : choice === selected ? "wrong" : "";
@@ -186,32 +262,21 @@ function renderPractice(focus = false) {
           ${comparison ? `<p class="choice-note">${comparison}</p>` : ""}
           <a class="feedback-review" href="${section.href}">Review ${section.title}</a>
         </section>
-        <button class="primary" id="next">Next question</button>`}
+        <button class="primary" id="next">${nextLabel}</button>`}
     </article>`;
-  document.querySelector("#topic-filter").addEventListener("change", event => {
-    startTopic(event.target.value);
-    renderPractice(true);
-  });
-  workspace.querySelectorAll("[data-choice]").forEach(button => {
+  workspace.querySelectorAll("[data-choice]:not(:disabled)").forEach(button => {
     button.addEventListener("click", () => {
-      if (selected !== null) return;
-      selected = choices[Number(button.dataset.choice)];
-      answered++;
-      if (selected === current.options[0]) correct++;
-      renderPractice();
+      onAnswer(choices[Number(button.dataset.choice)]);
       workspace.querySelector(".feedback").focus();
-    });
+    }, { once: true });
   });
-  document.querySelector("#next")?.addEventListener("click", () => {
-    nextQuestion();
-    renderPractice(true);
-  });
+  document.querySelector("#next")?.addEventListener("click", onNext, { once: true });
   if (focus) document.querySelector("#prompt").focus();
 }
 
 function renderRoute(moveFocus = false) {
   const [mode, id, section] = location.hash.slice(1).split("/");
-  const practice = mode === "practice";
+  const practice = mode === "practice" || mode === "quiz";
   const activeMode = mode === "study" ? studyMode : practice ? practiceMode : reviewMode;
   for (const link of [reviewMode, practiceMode, studyMode]) {
     if (link === activeMode) link.setAttribute("aria-current", "page");
@@ -227,7 +292,9 @@ function renderRoute(moveFocus = false) {
   }
   if (practice) {
     reviewMode.href = lastReview;
-    renderPractice(moveFocus);
+    practiceMode.href = `#${mode}`;
+    if (mode === "quiz") renderQuiz(moveFocus);
+    else renderPractice(moveFocus);
     if (moveFocus) window.scrollTo(0, 0);
     return;
   }
