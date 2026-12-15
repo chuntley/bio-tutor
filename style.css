@@ -27,7 +27,7 @@ button { cursor: pointer; }
 .term { font-size: .875rem; }
 .layout { display: grid; grid-template-columns: 16rem minmax(0, 1fr); align-items: start; gap: clamp(1rem, 4vw, 3.5rem); width: min(100% - 2rem, 76rem); margin: 2rem auto; min-height: 70vh; }
 .sidebar { position: sticky; top: 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: .75rem; overflow: hidden; }
-.modes { display: grid; grid-template-columns: 1fr 1fr; padding: .5rem; gap: .4rem; border-bottom: 1px solid var(--line); }
+.modes { display: grid; grid-template-columns: repeat(3, 1fr); padding: .5rem; gap: .4rem; border-bottom: 1px solid var(--line); }
 .modes a { text-align: center; text-decoration: none; font-weight: 650; padding: .45rem; border-radius: .35rem; }
 .modes a[aria-current] { color: var(--ink); background: var(--mint); }
 .side-heading, .context, .question-topic { font-size: .875rem; font-weight: 700; letter-spacing: .075em; text-transform: uppercase; }
@@ -131,3 +131,14 @@ footer { width: min(100% - 2rem, 76rem); margin: 0 auto; padding: 1rem 0; border
   .lesson-notes > div { grid-template-columns: 1fr; gap: .25rem; }
   .pin { width: 1.2rem; height: 1.2rem; font-size: .7rem; }
 }
+
+.study-intro { margin: .85rem 0 1rem; max-width: 67ch; }
+.study-prompt { margin-top: 1.35rem; padding-top: 1.35rem; border-top: 1px solid #c2cdc0; }
+.study-prompt > p, .self-check p { max-width: 68ch; }
+.self-check { margin: .9rem 0; padding: .8rem 1rem; border-radius: .45rem; background: #e4ecdf; }
+.self-check > summary { color: #25543f; font-weight: 700; cursor: pointer; }
+.self-check > p, .self-check > a { margin-top: .75rem; }
+.self-check > a, .study-next { display: inline-block; }
+.study-next { margin-top: 1.2rem; text-decoration: none; }
+.exam-steps, .exam-topics { padding-left: 1.45rem; }
+.exam-steps li, .exam-topics li { margin: .5rem 0; }

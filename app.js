@@ -2,6 +2,7 @@ const workspace = document.querySelector("#workspace");
 const sidebar = document.querySelector("#sidebar-content");
 const reviewMode = document.querySelector("#review-mode");
 const practiceMode = document.querySelector("#practice-mode");
+const studyMode = document.querySelector("#study-mode");
 const letters = "ABCD";
 const reviewSections = new Map();
 const questionBank = [];
@@ -211,10 +212,19 @@ function renderPractice(focus = false) {
 function renderRoute(moveFocus = false) {
   const [mode, id, section] = location.hash.slice(1).split("/");
   const practice = mode === "practice";
-  const activeMode = practice ? practiceMode : reviewMode;
-  const inactiveMode = practice ? reviewMode : practiceMode;
-  activeMode.setAttribute("aria-current", "page");
-  inactiveMode.removeAttribute("aria-current");
+  const activeMode = mode === "study" ? studyMode : practice ? practiceMode : reviewMode;
+  for (const link of [reviewMode, practiceMode, studyMode]) {
+    if (link === activeMode) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+  if (mode === "study") {
+    renderStudy(id);
+    if (moveFocus) {
+      workspace.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    }
+    return;
+  }
   if (practice) {
     reviewMode.href = lastReview;
     renderPractice(moveFocus);
