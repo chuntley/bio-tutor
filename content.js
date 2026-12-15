@@ -20,7 +20,7 @@ const topics = [
     ]],
     ["seeds", "Pollination, reproduction & germination", [
       ["Pollination and fertilization", "Pollination transfers pollen from an anther to a stigma. Fertilization occurs later in an ovule when two gametes, a sperm cell and an egg, fuse."],
-      ["Self and cross", "Self-pollination transfers pollen within one plant, even between two of its flowers. Cross-pollination transfers pollen between individuals of the same species. If fertilization follows cross-pollination, the offspring can inherit different versions of a gene (alleles) from the two plants. New allele combinations generally increase genetic diversity among the offspring."],
+      ["Self and cross", "Self-pollination transfers pollen within one plant, even between two of its flowers. In cross-pollination, pollen from an anther on one plant reaches a stigma on a different plant of the same species. If fertilization follows cross-pollination, the offspring can inherit different versions of a gene (alleles) from the two plants. New allele combinations generally increase genetic diversity among the offspring."],
       ["Vegetative reproduction", "A strawberry runner can form a new plant from a stem. Other plants can reproduce from roots or leaves. This asexual process needs no pollen or fertilization and preserves the parent’s combination of traits, apart from mutations."],
       ["Germination", "As a seed takes up water, it swells and its metabolic activity increases. A suitable temperature allows growth, and oxygen supports cellular respiration. The embryo uses stored food before its first leaves can supply sugars."]
     ]]
@@ -82,11 +82,11 @@ const topics = [
       ["Why antibiotics target bacteria", "An antibiotic can interfere with a bacterial cell’s own processes, such as building its cell wall. A virus lacks those bacterial targets."]
     ]],
     ["cycle", "Lytic cycle", [
-      ["Read the diagram", "The virus attaches, its genetic material enters the host, and the host makes viral components. These assemble into new particles. During lytic release, the host cell breaks open and dies."],
+      ["Sketch the five stages", "Draw a bacteriophage attaching to a bacterial cell. In the next three panels, show its genetic material entering the cell, separate viral parts being made, and the assembled particles inside. In the last panel, show the cell breaking open and releasing the particles. Compare your sketch with slide 29 of the Week 14 bacteria and viruses lecture."],
       ["Lysogeny", "In the lysogenic cycle of a bacteriophage, viral genetic material can persist as the host divides. The host survives this stage. A later lytic cycle can lead to cell destruction."]
     ]],
     ["defenses", "White blood cells & antibodies", [
-      ["Recognition", "An antigen is a marker the immune system can recognize. B cells can develop into cells that secrete antibodies, proteins that bind a specific antigen. Binding can block a virus or mark it for clearance."],
+      ["Recognition", "B cells and T cells are white blood cells. An antigen is a marker the immune system can recognize. Activated B cells can become plasma cells that secrete antibodies, proteins that bind a specific antigen. Binding can block a virus or mark it for clearance."],
       ["Infected cells and memory", "Killer T cells can destroy infected body cells. Memory B and T cells help the body respond faster if it encounters the same antigen later."]
     ]],
     ["vaccines", "Vaccines & types of immunity", [
